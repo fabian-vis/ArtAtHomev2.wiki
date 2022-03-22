@@ -1,5 +1,6 @@
-Ik ben vrij nieuw met alles wat met node.js te maken heeft.
-Dag 1:
+Ik ben vrij nieuw met alles wat met node.js te maken heeft. Daardoor is het wat lastiger om overal in te komen maar ik heb er vertrouwen in dat het gaat lukken.
+
+## Dag 1:
 
 Dag 1 stond in het teken van eerste dingen uitzoeken. Ik heb mijn rijksmuseum app in mijn nieuwe project gezet. Daarna heb ik nog even wat gerefactored want mijn code was wat outdated. Daarna ben ik begonnen met de eerste opdrachten. Ik heb node geïnstalleerd op mijn computer en een package.json bestand aan gemaakt. Daarna heb ik de eerste verbinding gemaakt. Daarna heb ik express geïnstalleerd en opnieuw verbinding gemaakt. Vervolgens heb ik mijn code opgebouwd waarmee ik met request verbinding maak met de api (ipv met getData in javascript). Dit was aardig wat refactoren van mijn code ook omdat ik met EJS besloot te gaan werken. Maar uiteindelijk is het gelukt.
 
@@ -47,3 +48,39 @@ app.get('/', (req, res) => {
 });
 
 ```
+
+## Dag 2
+
+Ik had in eerste instantie gewerkt met een NPM Package genaamd request maar na de uitleg van Justus in de ochtend ben ik overgestapt naar node-fetch. Dit betekende wel dat ik mijn api fetch moest aanpassen:
+
+```javascript
+app.get('/', (req, res) => {
+    fetch(`https://www.rijksmuseum.nl/api/nl/collection?key=${API_KEY}`)
+        .then(async response => {
+            const artWorks = await response.json()
+            res.render('index', {
+                pageTitle: 'ArtAtHomev2', // We use this for the page title, see views/partials/head.ejs
+                data: artWorks.artObjects
+            });
+        })
+})
+```
+Daarna ben ik gaan kijken naar een detail pagina want deze had ik nog niet toegevoegd. Ik heb een nieuw bestand aangemaakt genaamd detail.ejs. Ik moest daarom dus ook een nieuwe app.get aanmaken voor een specifieke id. Ook moest ik de bepaalde id eruit filteren omdat ik anders alsnog alle titels toonde op de id pagina.
+
+```javascript
+
+app.get('/kunst/:id', (req, res) => {
+    fetch(`https://www.rijksmuseum.nl/api/nl/collection?key=${API_KEY}`)
+        .then(async response => {
+            const artWorks = await response.json()
+            const result = artWorks.artObjects.filter((item) => item.id === req.params.id)
+            res.render('detail', {
+                pageTitle: `Kunstwerk: ${req.params.id}`,
+                data: result
+            })
+        })
+        .catch(err => res.send(err))
+})
+```
+
+
