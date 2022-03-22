@@ -83,4 +83,6 @@ app.get('/kunst/:id', (req, res) => {
 })
 ```
 
+Nu moet ik gaan uitzoeken hoe ik mijn zoekfunctie werkend kan laten maken.
+
 
