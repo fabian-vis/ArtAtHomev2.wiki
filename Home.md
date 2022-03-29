@@ -114,5 +114,6 @@ app.get('/search', (req, res) => {
 })
 ```
 
+hier gebruik ik de app.gett('/search') function om de url opnieuw te fetchen met req.query.query. ree.query.query is een object wat je kan meegeven uit de API.
 
 
