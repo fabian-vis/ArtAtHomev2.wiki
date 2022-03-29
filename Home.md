@@ -85,4 +85,34 @@ app.get('/kunst/:id', (req, res) => {
 
 Nu moet ik gaan uitzoeken hoe ik mijn zoekfunctie werkend kan laten maken.
 
+## Dag 3
+
+Dag drie stond voornamelijk in het teken het refactoren van de search function. Mijn oude zoek functie werkte helemaal niet meer dus ik moest de functie helemaal opnieuw schrijven. Aller eerst moest ik mijn input field opnieuw aanpassen. Dit heb ik zo gedaan:
+
+```html
+<form method="get" action="/search" class="input">
+        <img class="search-icon" src="img/zoekicoontje.png" alt="Zoekicoon">
+        <input type="search" name="query" placeholder="Zoek op schilderij of artiest">
+        <img class="kruisje" src="img/cross.png" alt="kruis">
+    </form>
+```
+
+Ik heb de methode GET toegevoegd en de action /search. vervolgens heb ik in app.js dit gedaan:
+
+```javascript
+app.get('/search', (req, res) => {
+    const searchValue = req.query.query
+    fetch(`https://www.rijksmuseum.nl/api/nl/collection?key=${API_KEY}&q=${searchValue}&ps=${artLength}&imgonly=true`)
+        .then(async (response) => {
+            const artWorks = await response.json();
+            res.render("index", {
+                pageTitle: 'Results for ' + searchValue,
+                data: artWorks.artObjects,
+            });
+        })
+        .catch((err) => res.send(err));
+})
+```
+
+
 
