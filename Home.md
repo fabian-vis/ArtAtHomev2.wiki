@@ -136,4 +136,25 @@ Toen ben ik gaan kijken waardoor mijn presentaties rond de 84 blijf hangen. De b
 
 Het duurt 2 seconde op langzaam 3g netwerk om de background image te laden. Wat ik nu dus wil gaan doen is de background image veranderen naar een image tag in de html zelf.
 
+<img width="845" alt="Schermafbeelding 2022-04-05 om 12 13 48" src="https://user-images.githubusercontent.com/70572501/161732136-f006d9dd-f42e-45c5-8271-cd5d442c0b53.png">
+
+Zoals je kunt zien is de prestatie van 84 naar 88 gegaan en het largest contentful paint ging van 1.8 naar 1.3 seconde. Dit is al een stap in de goede richting. Vervolgens probeerde ik de images van de api met srcset te serveren.
+
+Ik heb het volgende gedaan: 
+
+```javascript
+ const img1000 = kunst.webImage.url.slice(0, -3)+"=s1000"
+ const img750 = kunst.webImage.url.slice(0, -3)+"=s750"
+ const img500 = kunst.webImage.url.slice(0, -3)+"=s500"
+```
+Ik heb 3 verschillende const aangemaakt die ik vervolgens aanroep bij de srcset:
+
+```javascript
+<img srcset="<%= img1000 %> 1000w,
+<%= img750 %> 750w,
+<%= img500 %> 500w" alt="foto van een schilderij">
+```
+
+
+
 
