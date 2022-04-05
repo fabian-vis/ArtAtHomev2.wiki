@@ -155,6 +155,12 @@ Ik heb 3 verschillende const aangemaakt die ik vervolgens aanroep bij de srcset:
 <%= img500 %> 500w" alt="foto van een schilderij">
 ```
 
+De enige bottleneck nu nog is de Cumulative Layout Shift.
+<img width="955" alt="Schermafbeelding 2022-04-05 om 13 07 07" src="https://user-images.githubusercontent.com/70572501/161740932-af83f7a9-a34a-4c1a-9ce1-fcc51afee3a8.png">
 
+<img width="680" alt="Schermafbeelding 2022-04-05 om 13 07 19" src="https://user-images.githubusercontent.com/70572501/161740960-e7ebdb40-5313-4822-b9e1-bd3de1811a8d.png">
 
+<img width="690" alt="Schermafbeelding 2022-04-05 om 13 09 07" src="https://user-images.githubusercontent.com/70572501/161741219-35af7580-c8a4-4939-8d04-aebdb977e6b1.png">
+
+De reactie tijd van de server kan ik niet super veel aan veranderen maar wat ik wel kan doen is de images in het juiste formaat en in moderen indelingen aanpassen.
 
