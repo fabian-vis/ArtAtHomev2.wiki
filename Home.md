@@ -121,7 +121,37 @@ hier gebruik ik de app.gett('/search') function om de url opnieuw te fetchen met
 Dag 4 stond in het teken van het aan de praat krijgen van de service worker. Met behulp van het college van declan en de examples ben ik eruit gekomen. Ook is het mij gelukt om een offline pagina te renderen en html css en images te cachen.
 
 ```javascript
+function isHtmlGetRequest(request) {
+    return request.method === 'GET' && (request.headers.get('accept') !== null && request.headers.get('accept').indexOf('text/html') > -1);
+}
+```
 
+```javascript
+const CORE_CACHE_VERSION = 'v1'
+const CORE_ASSETS = [
+    '/offline',
+    '/css/style.css',
+    'manifest.json',
+    '/img/Rijks.jpeg',
+    '/img/zoekicoontje.png'
+]
+```
+
+```javascript
+else if (isHtmlGetRequest(event.request)) {
+        console.log('html get request', event.request.url)
+        // generic fallback
+        event.respondWith(
+
+            caches.open('html-cache')
+            .then(cache => cache.match(event.request.url))
+            .then(response => response ? response : fetchAndCache(event.request, 'html-cache'))
+            .catch(e => {
+                return caches.open(CORE_CACHE_VERSION)
+                    .then(cache => cache.match('/offline'))
+            })
+        )
+    }
 ```
 ## Dag 5 (Optimaliseren)
 
@@ -171,4 +201,8 @@ Op mobiel is mijn prestatie heel slecht. Dit ligt voornamelijk aan de largest co
 Door alleen de background image weg te halen gaat de prestatie van 59 naar 100 en de largest content paint van 6s naar 1s. Ik ga dus de image in zijn totaal helemaal weghalen aangezien dit de prestatie enorm verbeterd.
 
 <img width="825" alt="Schermafbeelding 2022-04-05 om 13 16 48" src="https://user-images.githubusercontent.com/70572501/161742688-4120e47e-4819-404a-b0a5-2881f0f9b03a.png">
+
+Ook op desktop is mijn prestatie meteen naar 100 gegaan en de layout shift naar 0. Het ziet er wel is waar minder mooi uit maar het is in een prestatie opzicht een enorme verbetering.
+
+<img width="789" alt="Schermafbeelding 2022-04-05 om 13 31 14" src="https://user-images.githubusercontent.com/70572501/161744740-da4c3074-016f-4543-b6f8-6a07af91fe3a.png">
 
