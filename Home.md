@@ -122,5 +122,18 @@ Dag 4 stond in het teken van het aan de praat krijgen van de service worker. Met
 
 ```javascript
 
+```
+## Dag 5 (Optimaliseren)
+
+Ik heb in Chrome een lighthouse test gedaan met het volgende resultaat:
+<img width="825" alt="Schermafbeelding 2022-04-05 om 11 40 11" src="https://user-images.githubusercontent.com/70572501/161725992-22ae3275-58a8-43bd-8cec-8568915addf4.png">
+
+Toen ben ik gaan kijken waardoor mijn presentaties rond de 84 blijf hangen. De bottleneck is dat mijn background image op de header aardig traag laat zoals ook te zien is op de movie:
+
+<img width="971" alt="Schermafbeelding 2022-04-05 om 11 42 03" src="https://user-images.githubusercontent.com/70572501/161726338-9460e778-daf3-42e3-86cf-6154f2b6f579.png">
+
+<img width="299" alt="Schermafbeelding 2022-04-05 om 11 42 18" src="https://user-images.githubusercontent.com/70572501/161726389-38df0390-0239-4ee2-9b14-27d070da6c78.png">
+
+Het duurt 2 seconde op langzaam 3g netwerk om de background image te laden. Wat ik nu dus wil gaan doen is de background image veranderen naar een image tag in de html zelf.
 
 
