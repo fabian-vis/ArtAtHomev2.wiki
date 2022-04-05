@@ -116,4 +116,11 @@ app.get('/search', (req, res) => {
 
 hier gebruik ik de app.gett('/search') function om de url opnieuw te fetchen met req.query.query. ree.query.query is een object wat je kan meegeven uit de API.
 
+## Dag 4
+
+Dag 4 stond in het teken van het aan de praat krijgen van de service worker. Met behulp van het college van declan en de examples ben ik eruit gekomen. Ook is het mij gelukt om een offline pagina te renderen en html css en images te cachen.
+
+```javascript
+
+
 
