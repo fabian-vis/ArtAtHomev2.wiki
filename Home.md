@@ -164,3 +164,11 @@ De enige bottleneck nu nog is de Cumulative Layout Shift.
 
 De reactie tijd van de server kan ik niet super veel aan veranderen maar wat ik wel kan doen is de images in het juiste formaat en in moderen indelingen aanpassen.
 
+Op mobiel is mijn prestatie heel slecht. Dit ligt voornamelijk aan de largest content paint. Die is 6 seconde.
+
+<img width="925" alt="Schermafbeelding 2022-04-05 om 13 14 17" src="https://user-images.githubusercontent.com/70572501/161742151-14e08296-ddcf-4f85-bb39-4116156b04b9.png">
+
+Door alleen de background image weg te halen gaat de prestatie van 59 naar 100 en de largest content paint van 6s naar 1s. Ik ga dus de image in zijn totaal helemaal weghalen aangezien dit de prestatie enorm verbeterd.
+
+<img width="825" alt="Schermafbeelding 2022-04-05 om 13 16 48" src="https://user-images.githubusercontent.com/70572501/161742688-4120e47e-4819-404a-b0a5-2881f0f9b03a.png">
+
